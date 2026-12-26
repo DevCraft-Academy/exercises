@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fuchsbilder mit Cache</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      margin: 0;
+      padding: 2rem;
+      background: #f5f5f5;
+      color: #222;
+    }
+
+    main {
+      max-width: 40rem;
+      margin: auto;
+      padding: 1.5rem;
+      border-radius: 0.5rem;
+      background: white;
+    }
+
+    main[data-source="cache"] {
+      background: #e4f5e7;
+    }
+
+    main[data-source="stale"] {
+      background: #fff3d4;
+    }
+
+    button {
+      padding: 0.6rem 1rem;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      cursor: wait;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      max-height: 65vh;
+      border-radius: 0.5rem;
+    }
+  </style>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main id="result">
+    <h1>Ein Fuchs für dich</h1>
+    <p>Frische Antworten werden für fünf Minuten zwischengespeichert.</p>
+    <button id="load-fox" type="button">Fuchs laden</button>
+    <p id="status" role="status" aria-live="polite">Noch kein Fuchs geladen.</p>
+    <img id="fox-image" alt="Ein zufälliger Fuchs" hidden>
+  </main>
+</body>
+</html>
